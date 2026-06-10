@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Minecraft Addon Hub | Share & Download</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #1a1e2a 0%, #0f1219 100%);
+      color: #eef2ff;
+      padding-bottom: 80px;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1f2c;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b5563;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(15, 18, 25, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo h1 {
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #b9fbc0, #8dd0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #1e293b;
+      padding: 0.4rem 1rem;
+      border-radius: 3rem;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .btn {
+      background: #2d3a4e;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #5b6e8c;
+    }
+    .btn-outline:hover {
+      background: #2d3a4e;
+      border-color: #8ba0bc;
+    }
+    .btn-danger {
+      background: #dc2626;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(18, 22, 32, 0.9);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.7rem 1rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      z-index: 40;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+    }
+    .nav-item.active {
+      color: #60a5fa;
+      background: #1e293b;
+    }
+    .nav-item:hover {
+      color: #cbd5e1;
+    }
+    .nav-icon {
+      font-size: 1.5rem;
+    }
+
+    /* cards & layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #334155;
+      backdrop-filter: blur(4px);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+      border-color: #4b5563;
+    }
+    .thumbnail {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #0f172a;
+    }
+    .card-body {
+      padding: 1rem;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: #cbd5e6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+    }
+    .rating-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .stars {
+      display: flex;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .star {
+      font-size: 1.2rem;
+      color: #4b5563;
+      transition: 0.1s;
+    }
+    .star.filled {
+      color: #fbbf24;
+      text-shadow: 0 0 2px gold;
+    }
+    .avg-badge {
+      background: #0f172a;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+    }
+    .btn-download {
+      background: #10b981;
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 2rem;
+      font-weight: bold;
+    }
+    .btn-download:hover {
+      background: #059669;
+    }
+
+    /* form elements */
+    .upload-card, .preview-card {
+      background: #111827cc;
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #2d3a5e;
+      margin-bottom: 2rem;
+    }
+    input, textarea, .file-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin: 0.8rem 0;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 1.2rem;
+      color: white;
+      font-size: 1rem;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    label {
+      font-weight: 500;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    .notification {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2d2f3e;
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-radius: 60px;
+      border-left: 4px solid #f97316;
+      z-index: 200;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      font-weight: 500;
+    }
+
+    /* modal popup awal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #1e293b;
+      border: 2px solid white;
+      border-radius: 2rem;
+      padding: 2rem 2rem 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+    }
+    .modal-content h2 {
+      margin-bottom: 1rem;
+    }
+    .modal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .modal-btn {
+      background: #2d3a4e;
+      flex: 1;
+      min-width: 110px;
+    }
+    .search-bar {
+      margin: 1.5rem 0 0.5rem;
+    }
+    .search-bar input {
+      background: #111827;
+      border-radius: 3rem;
+      padding: 0.7rem 1.5rem;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .text-muted {
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+    hr {
+      border-color: #2d3748;
+      margin: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem;
+      }
+      .card-title {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+  // ----------------------------- DATA STORE (LocalStorage) -----------------------------
+  const STORAGE_KEYS = {
+    ADDONS: 'minecraft_addons',
+    CURRENT_USER: 'current_user',
+    VISITED: 'visited_flag'
+  };
+
+  let addons = [];          // array of addon objects
+  let currentUser = null;   // { email, name, avatar? }
+  let currentView = 'home'; // home, download, account, search
+  let searchQuery = '';
+  let filterType = 'all';   // all, mcaddon, mcpack, mcworld
+  let pendingUpload = null;  // untuk preview: { fileDataURL, fileName, fileType, rawFile }
+  let previewMode = false;
+
+  // Helper: load data dari localStorage
+  function loadData() {
+    const storedAddons = localStorage.getItem(STORAGE_KEYS.ADDONS);
+    if (storedAddons) {
+      addons = JSON.parse(storedAddons);
+    } else {
+      // sample data biar ada isinya
+      addons = [];
+      // contoh dummy
+      const sample = {
+        id: '1',
+        name: 'Dungeon Weapons',
+        description: 'Tambahkan 20 senjata baru ke Minecraft!',
+        thumbnail: 'https://picsum.photos/id/104/300/200',
+        fileDataURL: '',
+        fileName: 'dungeon.mcaddon',
+        type: 'mcaddon',
+        uploaderEmail: 'demo@example.com',
+        ratings: [{ userId: 'demo@example.com', stars: 5 }],
+        avgRating: 5
+      };
+      addons.push(sample);
+      localStorage.setItem(STORAGE_KEYS.ADDONS, JSON.stringify(addons));
+    }
+    const userJson = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    if (userJson) currentUser = JSON.parse(userJson);
+  }
+
+  function saveAddons() {
+    localStorage.setItem(STORAGE_KEYS.ADDONS, JSON.stringify(addons));
+  }
+
+  function setCurrentUser(user) {
+    currentUser = user;
+    if (user) {
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+    }
+    renderApp();
+  }
+
+  // notifikasi
+  function showNotification(msg, isError = true) {
+    const notif = document.createElement('div');
+    notif.className = 'notification';
+    notif.innerText = msg;
+    if (!isError) notif.style.borderLeftColor = '#22c55e';
+    document.body.appendChild(notif);
+    setTimeout(() => notif.remove(), 3000);
+  }
+
+  // upload & validasi file
+  function validateFile(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (ext === 'mcaddon' || ext === 'mcpack' || ext === 'mcworld') {
+      return { valid: true, type: ext };
+    }
+    return { valid: false };
+  }
+
+  // Simulasi login google
+  function googleLoginSimulate() {
+    const email = prompt("Simulasi Google Login\nMasukkan email Anda (contoh: pengguna@gmail.com):", "minecrafter@gmail.com");
+    if (email && email.includes('@')) {
+      const name = email.split('@')[0];
+      setCurrentUser({ email: email, name: name, avatar: name.charAt(0).toUpperCase() });
+      showNotification(`✅ Berhasil login sebagai ${name}`, false);
+      // setelah login, pastikan view home & tutup modal jika ada
+      currentView = 'home';
+      previewMode = false;
+      pendingUpload = null;
+      renderApp();
+    } else if(email) {
+      showNotification("Email tidak valid. Coba lagi.");
+    }
+  }
+
+  function logout() {
+    setCurrentUser(null);
+    currentView = 'home';
+    previewMode = false;
+    pendingUpload = null;
+    showNotification("Anda telah logout", false);
+    renderApp();
+  }
+
+  // proses upload file tahap 1 -> preview
+  function handleFileUpload(fileInput) {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const validation = validateFile(file);
+    if (!validation.valid) {
+      showNotification("File tidak bisa diupload karena format tidak didukung. Gunakan file .mcaddon, .mcpack, atau .mcworld.");
+      fileInput.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      pendingUpload = {
+        fileDataURL: e.target.result,
+        fileName: file.name,
+        fileType: validation.type,
+        rawFile: file
+      };
+      previewMode = true;
+      currentView = 'preview';
+      renderApp();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // publish addon dari preview
+  function publishAddon(thumbnailDataURL, addonName, description) {
+    if (!currentUser) {
+      showNotification("Harap login untuk mempublikasikan addon");
+      return false;
+    }
+    if (!addonName.trim()) {
+      showNotification("Nama addon harus diisi");
+      return false;
+    }
+    const newId = Date.now().toString();
+    const newAddon = {
+      id: newId,
+      name: addonName.trim(),
+      description: description.trim() || "Tidak ada deskripsi",
+      thumbnail: thumbnailDataURL || 'https://picsum.photos/id/26/300/200',
+      fileDataURL: pendingUpload.fileDataURL,
+      fileName: pendingUpload.fileName,
+      type: pendingUpload.fileType,
+      uploaderEmail: currentUser.email,
+      ratings: [],
+      avgRating: 0
+    };
+    addons.push(newAddon);
+    saveAddons();
+    previewMode = false;
+    pendingUpload = null;
+    currentView = 'download';
+    showNotification(`✨ ${addonName} berhasil dipublikasikan!`, false);
+    renderApp();
+    return true;
+  }
+
+  // rating system
+  function rateAddon(addonId, stars) {
+    if (!currentUser) {
+      showNotification("Login dulu untuk memberi rating");
+      return;
+    }
+    const addon = addons.find(a => a.id === addonId);
+    if (!addon) return;
+    const existingIndex = addon.ratings.findIndex(r => r.userId === currentUser.email);
+    if (existingIndex !== -1) {
+      addon.ratings[existingIndex].stars = stars;
+    } else {
+      addon.ratings.push({ userId: currentUser.email, stars });
+    }
+    const total = addon.ratings.reduce((sum, r) => sum + r.stars, 0);
+    addon.avgRating = total / addon.ratings.length;
+    saveAddons();
+    renderApp(); // refresh tampilan
+  }
+
+  // download file dari dataURL
+  function downloadAddon(addon) {
+    if (!addon.fileDataURL) {
+      showNotification("File tidak tersedia untuk diunduh");
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = addon.fileDataURL;
+    link.download = addon.fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showNotification(`Mengunduh ${addon.name}`, false);
+  }
+
+  // filter addons berdasarkan search & type
+  function getFilteredAddons() {
+    let filtered = [...addons];
+    if (filterType !== 'all') {
+      filtered = filtered.filter(a => a.type === filterType);
+    }
+    if (searchQuery.trim() !== '') {
+      const q = searchQuery.trim().toLowerCase();
+      filtered = filtered.filter(a => a.name.toLowerCase().includes(q));
+    }
+    return filtered;
+  }
+
+  // render stars HTML
+  function renderStars(addon) {
+    const avg = addon.avgRating || 0;
+    const fullStars = Math.floor(avg);
+    const hasHalf = (avg - fullStars) >= 0.5;
+    let starHtml = '';
+    for (let i = 1; i <= 5; i++) {
+      if (i <= fullStars) starHtml += '<span class="star filled">★</span>';
+      else if (i === fullStars+1 && hasHalf) starHtml += '<span class="star filled">½</span>';
+      else starHtml += '<span class="star">☆</span>';
+    }
+    return `<div class="rating-area"><div class="stars">${starHtml}</div><span class="avg-badge">${avg.toFixed(1)} (${addon.ratings.length})</span></div>`;
+  }
+
+  // interactive stars untuk rating user
+  function interactiveStars(addon) {
+    let userRating = null;
+    if (currentUser) {
+      const userRate = addon.ratings.find(r => r.userId === currentUser.email);
+      if (userRate) userRating = userRate.stars;
+    }
+    let starsHtml = '';
+    for (let i = 1; i <= 5; i++) {
+      const filled = (userRating && i <= userRating) ? 'filled' : '';
+      starsHtml += `<span class="star ${filled}" data-stars="${i}" data-id="${addon.id}" style="cursor:pointer;">★</span>`;
+    }
+    return `<div class="rating-area">
+              <div class="stars" id="stars-${addon.id}">${starsHtml}</div>
+              <span class="avg-badge">⭐ ${addon.avgRating?.toFixed(1) || 0} (${addon.ratings.length})</span>
+            </div>`;
+  }
+
+  // attach rating events setelah render
+  function attachRatingEvents() {
+    document.querySelectorAll('.stars span[data-stars]').forEach(el => {
+      el.removeEventListener('click', ratingHandler);
+      el.addEventListener('click', ratingHandler);
+    });
+  }
+  function ratingHandler(e) {
+    const starSpan = e.currentTarget;
+    const starsVal = parseInt(starSpan.dataset.stars);
+    const addonId = starSpan.dataset.id;
+    rateAddon(addonId, starsVal);
+  }
+
+  // render daftar addons (download page / search)
+  function renderAddonsList(filtered) {
+    if (!filtered.length) return `<div class="text-muted" style="text-align:center;padding:3rem;">Belum ada addon yang cocok 😢</div>`;
+    return `<div class="grid">
+      ${filtered.map(addon => `
+        <div class="card">
+          <img class="thumbnail" src="${addon.thumbnail}" alt="thumbnail" onerror="this.src='https://picsum.photos/id/20/300/200'">
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(addon.name)}</div>
+            <div class="card-desc">${escapeHtml(addon.description.substring(0, 80))}</div>
+            ${interactiveStars(addon)}
+            <button class="btn btn-download" data-id="${addon.id}" data-download="true">📥 Download ${addon.type.toUpperCase()}</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  // halaman upload (form) - Hanya muncul jika login & bukan preview mode
+  function renderUploadForm() {
+    if (!currentUser) return `<div class="upload-card"><p>🔒 Silakan login dengan Google untuk mengupload addon.</p><button class="btn btn-primary" id="forceLoginBtn">Login dengan Google</button></div>`;
+    return `
+      <div class="upload-card">
+        <h3>📤 Upload Addon / MCPack / MCWorld</h3>
+        <input type="file" id="addonFileInput" accept=".mcaddon,.mcpack,.mcworld" />
+        <div class="text-muted" style="margin-top:-5px;">* Hanya file .mcaddon .mcpack .mcworld</div>
+        <button class="btn btn-primary" id="uploadFileBtn">Upload & Lanjut ke Preview</button>
+      </div>
+    `;
+  }
+
+  // preview page
+  function renderPreviewPage() {
+    if (!pendingUpload) {
+      currentView = 'home';
+      renderApp();
+      return '';
+    }
+    return `
+      <div class="preview-card">
+        <h2>✨ Preview Addon</h2>
+        <div><strong>File siap:</strong> ${pendingUpload.fileName} (${pendingUpload.fileType})</div>
+        <label>📸 Thumbnail (upload gambar)</label>
+        <input type="file" id="thumbnailInput" accept="image/*" />
+        <div id="thumbnailPreview" style="margin:10px 0;"><img id="thumbImg" src="https://picsum.photos/id/104/300/150" width="100%" style="max-width:200px; border-radius:16px;"></div>
+        <label>🏷️ Nama Addon *</label>
+        <input type="text" id="addonName" placeholder="Misal: Enhanced Bosses" />
+        <label>📝 Deskripsi</label>
+        <textarea id="addonDesc" placeholder="Fitur keren addon ini..."></textarea>
+        <div class="flex-between">
+          <button class="btn btn-outline" id="cancelPreviewBtn">Batal</button>
+          <button class="btn btn-primary" id="publishBtn">Publikasikan Addon</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // AKUN page
+  function renderAccountPage() {
+    if (!currentUser) return `<div class="upload-card"><p>Belum login. Silakan login dengan Google.</p><button class="btn btn-primary" id="accLoginBtn">Login Google</button></div>`;
+    const myAddons = addons.filter(a => a.uploaderEmail === currentUser.email);
+    return `
+      <div class="upload-card">
+        <div class="flex-between"><h3>👤 Akun: ${escapeHtml(currentUser.name)}</h3><button class="btn btn-outline" id="logoutBtn">Logout</button></div>
+        <p>📧 ${currentUser.email}</p>
+        <hr />
+        <h4>📦 Addon milik Anda (${myAddons.length})</h4>
+        ${myAddons.length === 0 ? '<p class="text-muted">Belum mengupload addon.</p>' : `<div class="grid">${myAddons.map(addon => `
+          <div class="card" style="background:#111827;">
+            <img class="thumbnail" src="${addon.thumbnail}" style="height:120px;">
+            <div class="card-body"><strong>${escapeHtml(addon.name)}</strong><br>${addon.type}</div>
+          </div>
+        `).join('')}</div>`}
+      </div>
+    `;
+  }
+
+  // main render
+  function renderApp() {
+    const app = document.getElementById('app');
+    let mainContent = '';
+    // navigasi aktif
+    let activeNav = currentView;
+    if (previewMode) activeNav = 'preview';
+
+    // Konten dinamis
+    if (previewMode && pendingUpload) {
+      mainContent = renderPreviewPage();
+    } else {
+      switch (currentView) {
+        case 'home':
+          mainContent = `
+            <div>
+              <div class="flex-between"><h2>🏠 Beranda</h2></div>
+              ${renderUploadForm()}
+              <div class="upload-card" style="margin-top:1rem;"><p>✨ Platform berbagi addon, mcpack, dan world Minecraft. Login dengan Google untuk upload dan rating!</p></div>
+            </div>
+          `;
+          break;
+        case 'download':
+          const filtered = getFilteredAddons();
+          mainContent = `
+            <div>
+              <div class="flex-between"><h2>📥 Download Addon</h2></div>
+              <div class="search-bar"><input type="text" id="searchInput" placeholder="Cari addon, mcpack, world..." value="${escapeHtml(searchQuery)}"></div>
+              <div class="flex-between" style="margin:1rem 0;">
+                <div style="display:flex; gap:8px;"><button class="btn ${filterType==='all'?'btn-primary':'btn-outline'}" data-filter="all">Semua</button>
+                <button class="btn ${filterType==='mcaddon'?'btn-primary':'btn-outline'}" data-filter="mcaddon">.mcaddon</button>
+                <button class="btn ${filterType==='mcpack'?'btn-primary':'btn-outline'}" data-filter="mcpack">.mcpack</button>
+                <button class="btn ${filterType==='mcworld'?'btn-primary':'btn-outline'}" data-filter="mcworld">.mcworld</button></div>
+              </div>
+              ${renderAddonsList(filtered)}
+            </div>
+          `;
+          break;
+        case 'account':
+          mainContent = renderAccountPage();
+          break;
+        case 'search':
+          const searchResults = getFilteredAddons();
+          mainContent = `
+            <div>
+              <h2>🔍 Pencarian</h2>
+              <div class="search-bar"><input type="text" id="searchInputMain" placeholder="Ketik nama addon..." value="${escapeHtml(searchQuery)}"></div>
+              ${renderAddonsList(searchResults)}
+            </div>
+          `;
+          break;
+        default: mainContent = '<div>Halaman tidak dikenal</div>';
+      }
+    }
+
+    const bottomNavHtml = `
+      <div class="bottom-nav">
+        <button class="nav-item ${currentView === 'home' && !previewMode ? 'active' : ''}" data-nav="home"><span class="nav-icon">🏠</span><span>Home</span></button>
+        <button class="nav-item ${currentView === 'account' ? 'active' : ''}" data-nav="account"><span class="nav-icon">👤</span><span>Akun</span></button>
+        <button class="nav-item ${currentView === 'download' ? 'active' : ''}" data-nav="download"><span class="nav-icon">📥</span><span>Download</span></button>
+        <button class="nav-item ${currentView === 'search' ? 'active' : ''}" data-nav="search"><span class="nav-icon">🔍</span><span>Search</span></button>
+      </div>
+    `;
+
+    const headerHtml = `
+      <div class="header">
+        <div class="logo"><h1>⛏️ AddonHub</h1><span style="font-size:0.7rem;">Minecraft Sharing</span></div>
+        <div class="user-area">
+          ${currentUser ? `<span>${escapeHtml(currentUser.name)}</span><div class="avatar">${escapeHtml(currentUser.avatar)}</div><button class="btn btn-outline" id="headerLogoutBtn">Keluar</button>` : `<button class="btn btn-primary" id="headerLoginBtn">Login Google</button>`}
+        </div>
+      </div>
+    `;
+
+    app.innerHTML = `
+      ${headerHtml}
+      <div class="container">
+        ${mainContent}
+      </div>
+      ${bottomNavHtml}
+    `;
+
+    // event binding setelah render
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const view = btn.dataset.nav;
+        currentView = view;
+        previewMode = false;
+        searchQuery = '';
+        filterType = 'all';
+        renderApp();
+      });
+    });
+    if (document.getElementById('uploadFileBtn')) {
+      document.getElementById('uploadFileBtn').addEventListener('click', () => {
+        const fileInput = document.getElementById('addonFileInput');
+        if (fileInput && fileInput.files.length) handleFileUpload(fileInput);
+        else showNotification("Pilih file terlebih dahulu");
+      });
+    }
+    if (document.getElementById('publishBtn')) {
+      document.getElementById('publishBtn').addEventListener('click', () => {
+        const thumbFile = document.getElementById('thumbnailInput').files[0];
+        if (thumbFile) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const name = document.getElementById('addonName').value;
+            const desc = document.getElementById('addonDesc').value;
+            publishAddon(ev.target.result, name, desc);
+          };
+          reader.readAsDataURL(thumbFile);
+        } else {
+          let existingImg = document.getElementById('thumbImg')?.src;
+          publishAddon(existingImg || 'https://picsum.photos/id/1/300/200', document.getElementById('addonName').value, document.getElementById('addonDesc').value);
+        }
+      });
+    }
+    if (document.getElementById('cancelPreviewBtn')) {
+      document.getElementById('cancelPreviewBtn').addEventListener('click', () => {
+        previewMode = false;
+        pendingUpload = null;
+        currentView = 'home';
+        renderApp();
+      });
+    }
+    if (document.getElementById('headerLoginBtn')) googleLoginSimulate();
+    if (document.getElementById('headerLogoutBtn')) logout();
+    if (document.getElementById('logoutBtn')) logout();
+    if (document.getElementById('forceLoginBtn')) googleLoginSimulate();
+    if (document.getElementById('accLoginBtn')) googleLoginSimulate();
+
+    // search + filter events
+    const searchInput = document.getElementById('searchInput') || document.getElementById('searchInputMain');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (currentView === 'download' || currentView === 'search') renderApp();
+        else if (currentView === 'download') renderApp();
+        else if (currentView === 'search') renderApp();
+        else renderApp();
+      });
+    }
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        filterType = btn.dataset.filter;
+        renderApp();
+      });
+    });
+    attachRatingEvents();
+    document.querySelectorAll('[data-download]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.id;
+        const addon = addons.find(a => a.id === id);
+        if (addon) downloadAddon(addon);
+      });
+    });
+    if (document.getElementById('thumbnailInput')) {
+      document.getElementById('thumbnailInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.getElementById('thumbImg').src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+  }
+
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // popup awal
+  function showInitialPopup() {
+    const visited = localStorage.getItem(STORAGE_KEYS.VISITED);
+    if (visited) return;
+    const modalDiv = document.createElement('div');
+    modalDiv.className = 'modal';
+    modalDiv.innerHTML = `
+      <div class="modal-content">
+        <h2>🎮 Selamat Datang di AddonHub</h2>
+        <p>Pilih aksi awal:</p>
+        <div class="modal-buttons">
+          <button class="btn modal-btn" id="popupRegister">📝 Register / Login</button>
+          <button class="btn modal-btn" id="popupAddon">📦 Lihat Addon</button>
+          <button class="btn modal-btn" id="popupMcpack">📁 Lihat MCPack</button>
+          <button class="btn modal-btn" id="popupMcworld">🌍 Lihat MCWorld</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalDiv);
+    const closeModal = () => modalDiv.remove();
+    document.getElementById('popupRegister')?.addEventListener('click', () => {
+      closeModal();
+      googleLoginSimulate();
+    });
+    document.getElementById('popupAddon')?.addEventListener('click', () => {
+      closeModal(); filterType = 'mcaddon'; currentView = 'download'; searchQuery = ''; renderApp();
+    });
+    document.getElementById('popupMcpack')?.addEventListener('click', () => {
+      closeModal(); filterType = 'mcpack'; currentView = 'download'; renderApp();
+    });
+    document.getElementById('popupMcworld')?.addEventListener('click', () => {
+      closeModal(); filterType = 'mcworld'; currentView = 'download'; renderApp();
+    });
+    localStorage.setItem(STORAGE_KEYS.VISITED, 'true');
+  }
+
+  function init() {
+    loadData();
+    renderApp();
+    showInitialPopup();
+  }
+  init();
+</script>
+</body>
+</html>
